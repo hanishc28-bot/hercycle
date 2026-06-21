@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HerCycle - AI Period Tracker & Wellness Companion</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="HerCycle is a supportive, smart, AI-powered period tracking and daily wellness companion for women. Predict periods, track symptoms, log water intake, and chat with StrongHer Assistant.">
+  <meta name="keywords" content="period tracker, menstrual cycle tracker, AI wellness, women health app, ovulation calculator, water tracker, mood logs">
+  
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div id="auth-loading-overlay" class="flex-center" style="position:fixed; top:0; left:0; width:100%; height:100%; background:var(--bg-color); z-index:9999; transition: opacity 0.5s ease;">
+    <div style="text-align: center;">
+      <div class="spinner" style="margin: 0 auto 1.5rem auto; width: 44px; height: 44px;"></div>
+      <p style="font-family: var(--font-heading); color: var(--text-secondary); font-size: 1.1rem; font-weight: 600;">Caring for you...</p>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header style="padding: 1.25rem 0; border-bottom: 1px solid var(--glass-border); background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); position: sticky; top: 0; z-index: 100;">
+    <div class="container flex-between">
+      <div class="auth-logo" style="margin: 0; font-size: 1.8rem;">
+        <i data-lucide="flower2"></i> HerCycle
+      </div>
+      <nav style="display: flex; gap: 1.25rem; align-items: center;">
+        <a href="login.html" class="btn-secondary" style="padding: 0.6rem 1.4rem; font-size: 0.9rem; border-radius: 50px;">Log In</a>
+        <a href="signup.html" class="btn-primary" style="padding: 0.6rem 1.4rem; font-size: 0.9rem; border-radius: 50px;">Sign Up</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section style="padding: 6rem 0; position: relative; overflow: hidden;">
+    <!-- Abstract gradient backgrounds -->
+    <div style="position: absolute; top: -10%; right: -10%; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(138, 92, 246, 0.08) 0%, rgba(255, 255, 255, 0) 70%); z-index: -1;"></div>
+    <div style="position: absolute; bottom: -10%; left: -10%; width: 450px; height: 450px; border-radius: 50%; background: radial-gradient(circle, rgba(236, 72, 153, 0.08) 0%, rgba(255, 255, 255, 0) 70%); z-index: -1;"></div>
+
+    <div class="container hero-grid">
+      
+      <!-- Left Hero Text -->
+      <div class="slide-up">
+        <span style="background: rgba(138, 92, 246, 0.08); color: var(--primary); padding: 0.5rem 1.25rem; border-radius: 50px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; display: inline-flex; align-items: center; gap: 0.4rem; margin-bottom: 1.5rem; border: 1px solid rgba(138, 92, 246, 0.15);">
+          <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i> AI-Powered Wellness
+        </span>
+        <h1 class="hero-title">
+          Your supportive, caring cycle companion.
+        </h1>
+        <p style="color: var(--text-secondary); font-size: 1.15rem; margin-bottom: 2.5rem; max-width: 540px; line-height: 1.7;">
+          Meet <strong>HerCycle</strong>, a premium, intelligent space designed to track cycles, analyze health patterns, monitor daily hydration, and converse with <strong>StrongHer Assistant</strong>.
+        </p>
+        <div class="hero-buttons">
+          <a href="signup.html" class="btn-primary" style="padding: 1rem 2.2rem; font-size: 1rem;">
+            Start My Journey <i data-lucide="arrow-right"></i>
+          </a>
+          <a href="#features" class="btn-secondary" style="padding: 1rem 2.2rem; font-size: 1rem;">
+            Learn More
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Mockup Card -->
+      <div class="glass-card fade-in accent-glow hero-mockup-card">
+        <div class="flex-between" style="margin-bottom: 2rem;">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <div style="width: 46px; height: 46px; border-radius: 1rem; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(138, 92, 246, 0.25);">
+              <i data-lucide="heart" style="color: #fff; width: 22px; height: 22px;"></i>
+            </div>
+            <div>
+              <h4 style="font-size: 1.1rem; font-weight: 700;">Next Expected Period</h4>
+              <p style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 500;">Cycle Confidence: <strong style="color: var(--color-green);">94%</strong></p>
+            </div>
+          </div>
+          <span style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.15); color: var(--color-green); padding: 0.35rem 0.9rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Regular</span>
+        </div>
+        
+        <div style="margin-bottom: 2rem; text-align: center;">
+          <h2 style="font-size: 3.5rem; font-weight: 850; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.25rem;">4 Days</h2>
+          <p style="text-transform: uppercase; letter-spacing: 1.2px; font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">Until Expected Start Date</p>
+        </div>
+
+        <div style="background: rgba(138, 92, 246, 0.03); border: 1.5px solid var(--card-border); padding: 1.15rem; border-radius: 1.25rem; margin-bottom: 1.5rem;">
+          <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
+            <span style="font-size: 1.4rem;">💜</span>
+            <div>
+              <h5 style="font-size: 0.95rem; font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">StrongHer Assistant</h5>
+              <p style="font-size: 0.88rem; color: var(--text-secondary); font-style: italic; line-height: 1.5;">"Hey StrongHer, you are in your follicular phase. It is an excellent time for moderate exercises!"</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini tracker preview -->
+        <div style="display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.8rem; color: var(--text-secondary); text-align: center;">
+          <div style="flex:1; background:rgba(0,0,0,0.015); border: 1px solid var(--card-border); padding: 0.75rem; border-radius: 1rem;">
+            <i data-lucide="droplet" style="width: 16px; height: 16px; margin-bottom: 0.3rem; color: var(--accent);"></i>
+            <p style="font-weight: 600;">Water: 6/8</p>
+          </div>
+          <div style="flex:1; background:rgba(0,0,0,0.015); border: 1px solid var(--card-border); padding: 0.75rem; border-radius: 1rem;">
+            <i data-lucide="smile" style="width: 16px; height: 16px; margin-bottom: 0.3rem; color: var(--secondary);"></i>
+            <p style="font-weight: 600;">Mood: Calm</p>
+          </div>
+          <div style="flex:1; background:rgba(0,0,0,0.015); border: 1px solid var(--card-border); padding: 0.75rem; border-radius: 1rem;">
+            <i data-lucide="activity" style="width: 16px; height: 16px; margin-bottom: 0.3rem; color: var(--primary);"></i>
+            <p style="font-weight: 600;">Health: Active</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section id="features" style="padding: 6rem 0; background: rgba(138, 92, 246, 0.02); border-top: 1px solid var(--card-border);">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 4.5rem;">
+        <h2 style="font-size: 2.5rem; margin-bottom: 1rem; font-weight: 800;">Designed with Care & Science</h2>
+        <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto; font-size: 1.05rem; line-height: 1.6;">Everything you need to monitor your menstrual health, understand delays, keep hydrated, and maintain cycle balance.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.25rem;">
+        
+        <!-- Card 1 -->
+        <div class="glass-card" style="padding: 2.25rem; border-radius: 1.5rem;">
+          <div style="color: var(--primary); margin-bottom: 1.25rem;"><i data-lucide="calendar" style="width: 36px; height: 36px;"></i></div>
+          <h3 style="margin-bottom: 0.75rem; font-size: 1.35rem; font-weight: 700;">Interactive Calendar Tracker</h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">Log historical or active periods, keep record of symptoms, note details, and monitor monthly intervals effortlessly.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-card" style="padding: 2.25rem; border-radius: 1.5rem;">
+          <div style="color: var(--secondary); margin-bottom: 1.25rem;"><i data-lucide="brain-circuit" style="width: 36px; height: 36px;"></i></div>
+          <h3 style="margin-bottom: 0.75rem; font-size: 1.35rem; font-weight: 700;">Smart Predictions</h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">Receive dynamic period predictions with customized confidence levels, adjusting instantly as you enter historical logs.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-card" style="padding: 2.25rem; border-radius: 1.5rem;">
+          <div style="color: var(--accent); margin-bottom: 1.25rem;"><i data-lucide="sparkles" style="width: 36px; height: 36px;"></i></div>
+          <h3 style="margin-bottom: 0.75rem; font-size: 1.35rem; font-weight: 700;">StrongHer AI Assistant</h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">Your caring wellness helper. Get supportive phase guidelines, water log alerts, and suggestions for self-care.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="glass-card" style="padding: 2.25rem; border-radius: 1.5rem;">
+          <div style="color: var(--color-green); margin-bottom: 1.25rem;"><i data-lucide="activity" style="width: 36px; height: 36px;"></i></div>
+          <h3 style="margin-bottom: 0.75rem; font-size: 1.35rem; font-weight: 700;">Wellness Trackers</h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">Easy indicators for logging symptoms, emotions, and water intake. Keeps you mindful of how your body feels.</p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="glass-card" style="padding: 2.25rem; border-radius: 1.5rem;">
+          <div style="color: var(--color-yellow); margin-bottom: 1.25rem;"><i data-lucide="alert-triangle" style="width: 36px; height: 36px;"></i></div>
+          <h3 style="margin-bottom: 0.75rem; font-size: 1.35rem; font-weight: 700;">Irregular Cycle Alerts</h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">Highlights delayed cycles and explains non-diagnostic, stress, or lifestyle-related triggers with care.</p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="glass-card" style="padding: 2.25rem; border-radius: 1.5rem;">
+          <div style="color: #6366f1; margin-bottom: 1.25rem;"><i data-lucide="line-chart" style="width: 36px; height: 36px;"></i></div>
+          <h3 style="margin-bottom: 0.75rem; font-size: 1.35rem; font-weight: 700;">Analytics & Trends</h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">Visualize monthly variations, yearly frequency, and symptom occurrence. Understand patterns in your cycle.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="padding: 4rem 0; border-top: 1px solid var(--card-border); text-align: center; color: var(--text-muted); font-size: 0.9rem; background: var(--card-bg);">
+    <div class="container">
+      <p style="margin-bottom: 0.75rem; font-weight: 600;">&copy; 2026 HerCycle. Built with love and caring security.</p>
+      <p style="font-size: 0.8rem; max-width: 640px; margin: 0 auto; line-height: 1.6; color: var(--text-muted);">Disclaimer: HerCycle provides wellness guidelines and cycle tracking insights. It does not provide medical diagnoses or replace professional medical advice.</p>
+    </div>
+  </footer>
+
+  <!-- Theme Toggle Floating Button -->
+  <button id="theme-toggle" class="theme-toggle-floating" aria-label="Toggle Theme">
+    <i data-lucide="sun" id="theme-toggle-icon"></i>
+  </button>
+
+  <!-- Script for Check Auth & Theme -->
+  <script type="module">
+    import { auth, onAuthStateChanged } from './firebase-config.js';
+
+    // Lucide Icons Initialization
+    lucide.createIcons();
+
+    // Check Authentication state
+    onAuthStateChanged(auth, (user) => {
+      const loader = document.getElementById('auth-loading-overlay');
+      if (user) {
+        // Redirect to dashboard
+        window.location.href = 'dashboard.html';
+      } else {
+        // Fade out loader
+        if (loader) {
+          loader.style.opacity = '0';
+          setTimeout(() => loader.remove(), 500);
+        }
+      }
+    });
+
+    // Theme Toggle Handler
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-toggle-icon');
+    
+    // Default theme setup (Light Mode Default)
+    const savedTheme = localStorage.getItem('hercycle-theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateThemeIcon(savedTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('hercycle-theme', newTheme);
+      updateThemeIcon(newTheme);
+    });
+
+    function updateThemeIcon(theme) {
+      if (themeIcon) {
+        if (theme === 'light') {
+          themeIcon.setAttribute('data-lucide', 'moon');
+        } else {
+          themeIcon.setAttribute('data-lucide', 'sun');
+        }
+        lucide.createIcons();
+      }
+    }
+  </script>
+
+</body>
+</html>

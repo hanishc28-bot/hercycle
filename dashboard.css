@@ -1,0 +1,694 @@
+/* dashboard.css - Specific Styles for the HerCycle Dashboard Workspace (Premium 2026 Redesign) */
+
+/* Dashboard Layout Grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+/* Row-spanning grid sizes */
+.col-12 { grid-column: span 12; }
+.col-8  { grid-column: span 8; }
+.col-6  { grid-column: span 6; }
+.col-4  { grid-column: span 4; }
+.col-3  { grid-column: span 3; }
+.col-2  { grid-column: span 2.4; } /* Sleek 5-column stat layout if needed, otherwise fallback to column span */
+
+/* Stat Cards - Large Premium Design */
+.stat-card {
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--box-shadow);
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+  opacity: 0.8;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -10px var(--shadow-color);
+  border-color: rgba(138, 92, 246, 0.2);
+}
+
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 1rem;
+  background: rgba(138, 92, 246, 0.08);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  transition: var(--transition);
+}
+
+.stat-card:hover .stat-icon {
+  transform: scale(1.1) rotate(5deg);
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.stat-card.accent-card .stat-icon {
+  background: rgba(236, 72, 153, 0.08);
+  color: var(--secondary);
+}
+
+.stat-card.accent-card:hover .stat-icon {
+  background: var(--secondary);
+  color: #ffffff;
+}
+
+.stat-value {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+.stat-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 0.7rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 50px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Custom Interactive Calendar */
+.calendar-container {
+  width: 100%;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--card-border);
+  padding-bottom: 1.25rem;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.calendar-day-header {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 0.5rem 0;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition);
+  border: 1px solid transparent;
+  color: var(--text-primary);
+}
+
+.calendar-day:hover:not(.empty) {
+  background: rgba(138, 92, 246, 0.08);
+  border-color: rgba(138, 92, 246, 0.2);
+  transform: scale(1.05);
+}
+
+.calendar-day.empty {
+  cursor: default;
+  opacity: 0.15;
+}
+
+/* Special calendar statuses */
+.calendar-day.day-period {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.2) 100%) !important;
+  color: #ef4444 !important;
+  border: 1.5px solid rgba(239, 68, 68, 0.4) !important;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.1);
+}
+
+.calendar-day.day-predicted {
+  background: rgba(168, 85, 247, 0.06) !important;
+  color: #a855f7 !important;
+  border: 1.5px dashed rgba(168, 85, 247, 0.4) !important;
+  font-weight: 700;
+}
+
+.calendar-day.day-ovulation {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.2) 100%) !important;
+  color: #3b82f6 !important;
+  border: 1.5px solid rgba(59, 130, 246, 0.4) !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+  font-weight: 700;
+}
+
+.calendar-day.day-fertile::after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  width: 5px;
+  height: 5px;
+  background: var(--secondary);
+  border-radius: 50%;
+  box-shadow: 0 0 4px var(--secondary);
+}
+
+.calendar-day.today {
+  background: var(--primary);
+  color: #ffffff !important;
+  box-shadow: 0 6px 15px rgba(138, 92, 246, 0.3);
+  font-weight: 800;
+}
+
+.calendar-day.today:hover {
+  background: var(--primary-hover);
+}
+
+/* AI Companion Chat UI - Refined social messaging interface */
+.companion-card {
+  display: flex;
+  flex-direction: column;
+  height: 480px;
+}
+
+.chat-box {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.75rem 0.25rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.chat-message {
+  max-width: 82%;
+  padding: 0.85rem 1.15rem;
+  border-radius: 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.message-assistant {
+  background: rgba(138, 92, 246, 0.05);
+  color: var(--text-primary);
+  align-self: flex-start;
+  border-bottom-left-radius: 0.35rem;
+  border: 1px solid rgba(138, 92, 246, 0.08);
+}
+
+[data-theme="dark"] .message-assistant {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.04);
+}
+
+.message-user {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: #ffffff;
+  align-self: flex-end;
+  border-bottom-right-radius: 0.35rem;
+  box-shadow: 0 4px 12px rgba(138, 92, 246, 0.15);
+}
+
+.chat-input-bar {
+  display: flex;
+  gap: 0.75rem;
+  border-top: 1px solid var(--card-border);
+  padding-top: 1rem;
+}
+
+.chat-input {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.02);
+  border: 1.5px solid var(--card-border);
+  padding: 0.8rem 1.2rem;
+  border-radius: 50px;
+  color: var(--text-primary);
+  outline: none;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+[data-theme="dark"] .chat-input {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.chat-input:focus {
+  border-color: var(--primary);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(138, 92, 246, 0.1);
+}
+
+[data-theme="dark"] .chat-input:focus {
+  background: var(--card-bg);
+}
+
+/* Wellness Item Styles */
+.wellness-section {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .wellness-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Water tracker grid */
+.water-tracker {
+  text-align: center;
+}
+
+.water-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.water-cup {
+  width: 38px;
+  height: 48px;
+  border: 2px dashed var(--text-muted);
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.water-cup.filled {
+  border-color: var(--accent);
+  border-style: solid;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.water-cup::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+  transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.water-cup.filled::before {
+  height: 100%;
+}
+
+.water-cup:hover {
+  transform: translateY(-4px) scale(1.1);
+}
+
+/* Mood selector */
+.mood-picker {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 1.25rem 0;
+}
+
+.mood-btn {
+  font-size: 2rem;
+  padding: 0.5rem;
+  border-radius: 1rem;
+  transition: var(--transition);
+  background: rgba(0, 0, 0, 0.01);
+  border: 1px solid transparent;
+}
+
+.mood-btn:hover {
+  transform: scale(1.2);
+  background: rgba(138, 92, 246, 0.05);
+}
+
+.mood-btn.active {
+  background: rgba(236, 72, 153, 0.1);
+  border-color: rgba(236, 72, 153, 0.25);
+  box-shadow: 0 4px 15px rgba(236, 72, 153, 0.15);
+  transform: scale(1.2);
+}
+
+/* Symptom selector chips */
+.symptoms-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.symptom-chip {
+  background: rgba(0, 0, 0, 0.02);
+  border: 1.5px solid var(--card-border);
+  color: var(--text-secondary);
+  padding: 0.5rem 1.1rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+[data-theme="dark"] .symptom-chip {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.symptom-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.symptom-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(138, 92, 246, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Suggestion Card (AI wellness phases) */
+.suggestion-box {
+  background: linear-gradient(135deg, rgba(138, 92, 246, 0.04) 0%, rgba(236, 72, 153, 0.04) 100%);
+  border: 1.5px solid var(--card-border);
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+/* Toggle Switch Styles */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 26px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.05);
+  transition: .3s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 26px;
+  border: 1.5px solid var(--card-border);
+}
+
+[data-theme="dark"] .slider {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 2.5px;
+  background-color: white;
+  transition: .3s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+input:checked + .slider {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+input:checked + .slider:before {
+  transform: translateX(21px);
+}
+
+/* Charts Wrapper */
+.chart-container {
+  position: relative;
+  height: 250px;
+  width: 100%;
+}
+
+/* Modals Overlay (Used for log periods) */
+.dashboard-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  z-index: 5000;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+.dashboard-modal.active {
+  display: flex;
+  animation: fadeIn 0.4s ease;
+}
+
+.dashboard-modal-card {
+  width: 100%;
+  max-width: 520px;
+  animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 2.25rem;
+  border: 1px solid var(--card-border);
+}
+
+/* Custom Floating Action Button (FAB) for Period Logging */
+.fab-log-period {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(138, 92, 246, 0.35);
+  z-index: 1999;
+  font-size: 1.5rem;
+  transition: var(--transition);
+}
+
+.fab-log-period:hover {
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 14px 35px rgba(138, 92, 246, 0.45);
+}
+
+.fab-log-period:active {
+  transform: translateY(1px) scale(0.95);
+}
+
+/* Mobile Bottom Navigation Bar */
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4.5rem;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--card-border);
+  display: none; /* Desktop hidden */
+  justify-content: space-around;
+  align-items: center;
+  z-index: 1998;
+  box-shadow: 0 -5px 25px rgba(0,0,0,0.03);
+  padding: 0 1rem;
+}
+
+[data-theme="dark"] .mobile-bottom-nav {
+  background: rgba(22, 30, 46, 0.85);
+}
+
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  gap: 0.25rem;
+  transition: var(--transition);
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.mobile-nav-item i {
+  width: 22px;
+  height: 22px;
+}
+
+.mobile-nav-item.active {
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* Responsive Overrides */
+@media (max-width: 1024px) {
+  .col-8, .col-4 {
+    grid-column: span 12;
+  }
+  .col-3 {
+    grid-column: span 6;
+  }
+  .col-2 {
+    grid-column: span 4;
+  }
+  .dashboard-grid {
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-bottom-nav {
+    display: flex;
+  }
+  
+  #nav-log-period-btn {
+    display: none !important;
+  }
+  
+  /* Lift float controls up to prevent overlap with mobile navigation */
+  .theme-toggle-floating {
+    bottom: 5.5rem;
+    left: 1.5rem;
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+  
+  .fab-log-period {
+    bottom: 5.5rem;
+    right: 1.5rem;
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  
+  body {
+    padding-bottom: 5rem; /* prevent content occlusion under sticky nav bar */
+  }
+
+  .companion-card.mobile-full-height {
+    height: calc(100vh - 12rem);
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    padding: 1rem 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .calendar-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .calendar-grid {
+    gap: 0.25rem;
+  }
+  
+  .calendar-day {
+    font-size: 0.85rem;
+    border-radius: 0.55rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .col-3, .col-2 {
+    grid-column: span 6;
+  }
+  
+  .dashboard-grid > .stat-card:nth-child(5) {
+    grid-column: span 12;
+  }
+  
+  .stat-card {
+    padding: 1.25rem 1rem;
+  }
+  
+  .stat-value {
+    font-size: 1.4rem !important;
+  }
+  
+  .stat-icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 0.75rem;
+  }
+}

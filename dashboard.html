@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - HerCycle</title>
+  
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dashboard.css">
+  
+  <!-- CDNs for External APIs -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div id="auth-loading-overlay" class="flex-center" style="position:fixed; top:0; left:0; width:100%; height:100%; background:var(--bg-color); z-index:9999;">
+    <div style="text-align: center;">
+      <div class="spinner" style="margin: 0 auto 1.5rem auto; width:44px; height:44px;"></div>
+      <p style="font-family: var(--font-heading); color: var(--text-secondary); font-size: 1rem; font-weight: 600;">Securing profile data...</p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header style="padding: 1rem 0; border-bottom: 1px solid var(--glass-border); background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); position: sticky; top:0; z-index:900; box-shadow: 0 4px 20px rgba(0,0,0,0.02);">
+    <div class="container flex-between">
+      <!-- Left side: Hi StrongHer -->
+      <h2 style="font-size: 1.5rem; display: flex; align-items: center; gap: 0.6rem; font-weight: 800;">
+        Hi <span id="user-greeting-name" style="color: var(--primary);">StrongHer</span> 💜
+      </h2>
+      
+      <!-- Right side: Profile Icon -->
+      <div style="display: flex; gap: 1.25rem; align-items: center;">
+        <button id="nav-log-period-btn" class="btn-primary" style="padding: 0.55rem 1.3rem; font-size: 0.85rem; border-radius: 50px;">
+          <i data-lucide="plus-circle" style="width: 16px; height: 16px;"></i> Log Period
+        </button>
+        
+        <a href="profile.html" style="display: flex; align-items: center; gap: 0.5rem;" title="View Profile">
+          <div style="position: relative; width: 42px; height: 42px; border-radius: 50%; border: 2.5px solid var(--primary); display: flex; align-items: center; justify-content: center; overflow: hidden; background: rgba(0,0,0,0.05); transition: var(--transition);">
+            <i data-lucide="user" id="header-profile-placeholder" style="width: 20px; height: 20px; color: var(--text-secondary);"></i>
+            <img id="header-profile-img" style="width: 100%; height: 100%; object-fit: cover; display: none;" src="" alt="Avatar">
+          </div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container" style="padding-top: 2rem; padding-bottom: 6rem;">
+    
+    <!-- Quick Stats Row -->
+    <section class="dashboard-grid slide-up" style="margin-top: 0; margin-bottom: 2rem;">
+      <!-- Stat 1: Next Period Date -->
+      <div class="glass-card stat-card col-3">
+        <div class="stat-icon"><i data-lucide="calendar"></i></div>
+        <div class="stat-value" id="stat-next-date" style="font-size: 1.35rem; margin: 0.4rem 0;">
+          <div class="skeleton-loader skeleton-title" style="margin: 0.5rem auto 0.25rem auto; height: 1.5rem; width: 65%;"></div>
+        </div>
+        <div class="stat-label">Expected Period</div>
+      </div>
+      
+      <!-- Stat 2: Days Countdown -->
+      <div class="glass-card stat-card col-3 accent-card">
+        <div class="stat-icon"><i data-lucide="clock"></i></div>
+        <div class="stat-value" id="stat-countdown" style="font-size: 1.35rem; margin: 0.4rem 0;">
+          <div class="skeleton-loader skeleton-title" style="margin: 0.5rem auto 0.25rem auto; height: 1.5rem; width: 50%;"></div>
+        </div>
+        <div class="stat-label">Days Remaining</div>
+      </div>
+
+      <!-- Stat 3: Last Period Date -->
+      <div class="glass-card stat-card col-2">
+        <div class="stat-icon"><i data-lucide="calendar-heart"></i></div>
+        <div class="stat-value" id="stat-last-date" style="font-size: 1.2rem; margin: 0.5rem 0;">
+          <div class="skeleton-loader skeleton-title" style="margin: 0.5rem auto 0.25rem auto; height: 1.4rem; width: 60%;"></div>
+        </div>
+        <div class="stat-label">Last Logged</div>
+      </div>
+
+      <!-- Stat 4: Cycle Length -->
+      <div class="glass-card stat-card col-2">
+        <div class="stat-icon"><i data-lucide="repeat"></i></div>
+        <div class="stat-value" id="stat-cycle-length" style="font-size: 1.35rem; margin: 0.4rem 0;">
+          <div class="skeleton-loader skeleton-title" style="margin: 0.5rem auto 0.25rem auto; height: 1.5rem; width: 50%;"></div>
+        </div>
+        <div class="stat-label">Avg Length</div>
+      </div>
+
+      <!-- Stat 5: Health Confidence Score -->
+      <div class="glass-card stat-card col-2" style="position: relative;">
+        <span class="stat-badge" id="confidence-badge" style="background: rgba(0,0,0,0.05); color: var(--text-secondary);">N/A</span>
+        <div class="stat-icon" id="confidence-icon-container"><i data-lucide="shield-check"></i></div>
+        <div class="stat-value" id="stat-confidence" style="font-size: 1.35rem; margin: 0.4rem 0;">
+          <div class="skeleton-loader skeleton-title" style="margin: 0.5rem auto 0.25rem auto; height: 1.5rem; width: 40%;"></div>
+        </div>
+        <div class="stat-label">Prediction Score</div>
+      </div>
+    </section>
+
+    <!-- Irregular Cycle Alerts banner (dynamic block) -->
+    <div id="delay-banner" class="glass-card fade-in" style="display: none; border-color: var(--color-yellow); background: rgba(245, 158, 11, 0.08); padding: 1.5rem; border-radius: 1.5rem; margin-bottom: 2rem;">
+      <div style="display: flex; gap: 1rem; align-items: flex-start;">
+        <div style="color: var(--color-yellow); font-size: 1.8rem;"><i data-lucide="alert-triangle"></i></div>
+        <div>
+          <h4 style="font-size: 1.15rem; margin-bottom: 0.4rem; color: var(--color-yellow); font-weight: 800;">Cycle Delay Detected (<span id="delay-days">0</span> Days)</h4>
+          <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6;">
+            Hey StrongHer, your cycle is slightly delayed. Remember that menstrual delays are common and can be caused by simple wellness changes. Non-diagnostic variables include: <strong>stress levels, sleep patterns, travel, changes in diet, physical exercises, or natural hormonal variations</strong>.
+          </p>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.6rem; font-style: italic;">
+            Note: This is a wellness companion and does not provide medical diagnoses. If you experience persistent delays or concerns, please consult a healthcare professional.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Workspace Section -->
+    <div class="dashboard-grid" style="margin-top: 0;">
+      
+      <!-- Left Workspace (8 cols) -->
+      <div class="col-8" style="display: flex; flex-direction: column; gap: 2rem;">
+        
+        <!-- Calendar tracker card -->
+        <div class="glass-card">
+          <div class="calendar-header">
+            <div>
+              <h3 style="font-size: 1.35rem;" id="calendar-title">Loading Calendar...</h3>
+              <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.25rem;">Select a date to log health details or view phase tips</p>
+            </div>
+            
+            <div style="display: flex; gap: 0.6rem; align-items: center;">
+              <button class="btn-secondary" id="calendar-prev" style="padding: 0.5rem 0.75rem; border-radius: 0.75rem;"><i data-lucide="chevron-left" style="width: 16px; height: 16px;"></i></button>
+              <button class="btn-secondary" id="calendar-today" style="padding: 0.5rem 1rem; border-radius: 0.75rem; font-size: 0.8rem;">Today</button>
+              <button class="btn-secondary" id="calendar-next" style="padding: 0.5rem 0.75rem; border-radius: 0.75rem;"><i data-lucide="chevron-right" style="width: 16px; height: 16px;"></i></button>
+            </div>
+          </div>
+
+          <div class="calendar-container">
+            <div class="calendar-grid" id="calendar-days-grid">
+              <!-- Skeleton loader circular days rendered before load -->
+              <div class="skeleton-loader skeleton-circle" style="aspect-ratio:1; opacity:0.05;"></div>
+              <div class="skeleton-loader skeleton-circle" style="aspect-ratio:1; opacity:0.05;"></div>
+              <div class="skeleton-loader skeleton-circle" style="aspect-ratio:1; opacity:0.05;"></div>
+              <div class="skeleton-loader skeleton-circle" style="aspect-ratio:1; opacity:0.05;"></div>
+              <div class="skeleton-loader skeleton-circle" style="aspect-ratio:1; opacity:0.05;"></div>
+              <div class="skeleton-loader skeleton-circle" style="aspect-ratio:1; opacity:0.05;"></div>
+              <div class="skeleton-loader skeleton-circle" style="aspect-ratio:1; opacity:0.05;"></div>
+            </div>
+          </div>
+
+          <!-- Calendar Legends -->
+          <div style="display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.75rem; border-top: 1px solid var(--card-border); padding-top: 1.25rem; font-size: 0.82rem; color: var(--text-secondary); align-items: center;">
+            <div style="display: flex; align-items: center; gap: 0.4rem; font-weight: 600;">
+              <span style="width: 12px; height: 12px; border-radius: 50%; background: rgba(239, 68, 68, 0.15); border: 1.5px solid #ef4444;"></span> Period Date
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.4rem; font-weight: 600;">
+              <span style="width: 12px; height: 12px; border-radius: 50%; background: rgba(168, 85, 247, 0.1); border: 1.5px dashed #a855f7;"></span> Predicted Period
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.4rem; font-weight: 600;">
+              <span style="width: 12px; height: 12px; border-radius: 50%; background: rgba(59, 130, 246, 0.1); border: 1.5px solid #3b82f6;"></span> Ovulation Day
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.4rem; font-weight: 600;">
+              <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--secondary);"></span> Fertile Window
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.4rem; margin-left: auto;">
+              <a href="#" id="view-history-trigger" style="font-weight: 700; text-decoration: underline; color: var(--primary);">View Tracking History</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wellness Trackers Hub -->
+        <div class="wellness-section">
+          <!-- Water Tracker -->
+          <div class="glass-card water-tracker">
+            <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem; text-align: left; font-weight: 800;">Daily Hydration</h3>
+            <p style="font-size: 0.82rem; color: var(--text-secondary); text-align: left; line-height: 1.5;">Hydration keeps joints lubricated and eases cramps. Tap to log cups.</p>
+            
+            <div class="water-grid" id="water-cups-container">
+              <!-- Water cups loaded dynamically -->
+              <div class="skeleton-loader" style="height: 48px; width: 100%; border-radius: 10px;"></div>
+            </div>
+            
+            <div class="flex-between">
+              <span style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 600;" id="water-progress-text">0 / 8 Cups (0ml)</span>
+              <button class="btn-secondary" id="reset-water-btn" style="padding: 0.45rem 1rem; font-size: 0.8rem; border-radius: 0.75rem;">Reset</button>
+            </div>
+          </div>
+
+          <!-- Daily Mood / Symptom Fast Log -->
+          <div class="glass-card">
+            <h3 style="font-size: 1.2rem; margin-bottom: 0.4rem; font-weight: 800;">Daily Tracker</h3>
+            <p style="font-size: 0.82rem; color: var(--text-secondary);">Log today's emotions and body symptoms</p>
+            
+            <div class="mood-picker">
+              <button class="mood-btn" data-mood="happy" title="Happy">😊</button>
+              <button class="mood-btn" data-mood="calm" title="Calm">😌</button>
+              <button class="mood-btn" data-mood="tired" title="Tired">🥱</button>
+              <button class="mood-btn" data-mood="anxious" title="Anxious">🥺</button>
+              <button class="mood-btn" data-mood="sad" title="Sad">😢</button>
+            </div>
+
+            <div class="symptoms-grid">
+              <span class="symptom-chip" data-symptom="cramps">Cramps</span>
+              <span class="symptom-chip" data-symptom="headache">Headache</span>
+              <span class="symptom-chip" data-symptom="bloating">Bloating</span>
+              <span class="symptom-chip" data-symptom="fatigue">Fatigue</span>
+              <span class="symptom-chip" data-symptom="backache">Backache</span>
+              <span class="symptom-chip" data-symptom="nausea">Nausea</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggestion Card (AI wellness suggestion) -->
+        <div class="glass-card accent-glow" id="wellness-suggestions-card" style="padding: 1.75rem;">
+          <h3 style="font-size: 1.2rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.6rem; color: var(--accent); font-weight: 800;">
+            <i data-lucide="sparkles" style="width: 20px; height: 20px;"></i> Cycle Suggestions
+          </h3>
+          <div id="wellness-suggestion-text" style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6;">
+            <!-- Skeletons before hydration -->
+            <div class="skeleton-loader skeleton-title" style="height: 1.2rem; width: 50%; margin-bottom: 0.75rem;"></div>
+            <div class="skeleton-loader skeleton-text" style="height: 0.85rem; width: 95%; margin-bottom: 0.5rem;"></div>
+            <div class="skeleton-loader skeleton-text" style="height: 0.85rem; width: 88%;"></div>
+          </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="glass-card">
+          <div class="flex-between" style="margin-bottom: 1.5rem;">
+            <div>
+              <h3 style="font-size: 1.2rem; font-weight: 800;">Cycle Analytics</h3>
+              <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.2rem;">Visualize cycle intervals and consistency</p>
+            </div>
+            
+            <select class="form-input" id="chart-selector" style="max-width: 200px; padding: 0.5rem 1.2rem; font-size: 0.85rem; border-radius: 0.75rem; background: rgba(0,0,0,0.02);">
+              <option value="lengths" selected>Cycle Durations</option>
+              <option value="monthly">Monthly Frequency</option>
+              <option value="symptoms">Logged Symptoms</option>
+            </select>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="analyticsChart"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Sidebar Workspace (4 cols) -->
+      <div class="col-4" style="display: flex; flex-direction: column; gap: 2rem;">
+        
+        <!-- AI Companion Chatbot Card -->
+        <div class="glass-card companion-card">
+          <div style="border-bottom: 1px solid var(--card-border); padding-bottom: 1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem;">
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); display:flex; align-items:center; justify-content:center; box-shadow: 0 4px 10px rgba(138, 92, 246, 0.2);">
+              <i data-lucide="heart" style="width:18px; height:18px; color:#fff;"></i>
+            </div>
+            <div>
+              <h3 style="font-size: 1.1rem; line-height: 1.2; font-weight: 800;">StrongHer Assistant</h3>
+              <span style="font-size: 0.72rem; color: var(--color-green); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Active Wellness Guide</span>
+            </div>
+          </div>
+
+          <!-- Chat messages area -->
+          <div class="chat-box" id="chat-messages-container">
+            <div class="chat-message message-assistant">
+              Hey StrongHer 💜, I am your wellness companion! Ask me about managing cycle symptoms, water levels, self-care suggestions, or workouts during your current phase.
+            </div>
+          </div>
+
+          <!-- Chat entry -->
+          <form id="chat-form" class="chat-input-bar">
+            <input type="text" class="chat-input" id="chat-user-input" placeholder="Feel bloated? What should I eat?..." autocomplete="off">
+            <button type="submit" class="btn-primary" style="padding: 0; width: 42px; height: 42px; border-radius: 50%; justify-content: center; flex-shrink: 0;">
+              <i data-lucide="send" style="width: 18px; height: 18px;"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- Reminders / Quick Configurations Switch Panel -->
+        <div class="glass-card" style="padding: 1.5rem;">
+          <h3 style="font-size: 1.1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--card-border); padding-bottom: 0.75rem; font-weight: 800;">Notifications</h3>
+          
+          <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <!-- Upcoming period switch -->
+            <div class="flex-between">
+              <div>
+                <h4 style="font-size: 0.9rem; font-weight: 700;">Period Reminders</h4>
+                <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.15rem;">Remind me 3 days before start</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="pref-period-notif" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <!-- Daily Wellness Switch -->
+            <div class="flex-between">
+              <div>
+                <h4 style="font-size: 0.9rem; font-weight: 700;">Wellness Check-ins</h4>
+                <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.15rem;">Daily symptom logging notifications</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="pref-wellness-notif" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <!-- Daily Water Switch -->
+            <div class="flex-between">
+              <div>
+                <h4 style="font-size: 0.9rem; font-weight: 700;">Hydration Alerts</h4>
+                <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.15rem;">Hourly water intake reminders</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="pref-water-notif" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ================= MODALS SECTION ================= -->
+  
+  <!-- Log New / Edit Period Modal -->
+  <div class="dashboard-modal" id="period-log-modal">
+    <div class="dashboard-modal-card">
+      <div class="flex-between" style="border-bottom: 1px solid var(--card-border); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+        <h3 id="modal-log-title" style="font-size: 1.25rem; color: var(--primary); font-weight: 800;">Log Period Entry</h3>
+        <button id="close-log-modal" style="color: var(--text-secondary); padding: 0.25rem;"><i data-lucide="x"></i></button>
+      </div>
+
+      <form id="period-log-form">
+        <!-- Hidden input for edit mode -->
+        <input type="hidden" id="log-entry-id">
+
+        <!-- Start date -->
+        <div class="form-group">
+          <label class="form-label" for="log-start-date">Start Date</label>
+          <input class="form-input" type="date" id="log-start-date" required>
+        </div>
+
+        <!-- End date (optional) -->
+        <div class="form-group">
+          <label class="form-label" for="log-end-date">End Date (optional)</label>
+          <input class="form-input" type="date" id="log-end-date" placeholder="Ongoing">
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.4rem; font-style: italic;">Leave empty if the period is currently ongoing.</p>
+        </div>
+
+        <!-- Symptoms Selection -->
+        <div class="form-group">
+          <label class="form-label">Symptoms Felt</label>
+          <div class="symptoms-grid" id="modal-symptoms-container">
+            <span class="symptom-chip" data-modal-symptom="cramps">Cramps</span>
+            <span class="symptom-chip" data-modal-symptom="headache">Headache</span>
+            <span class="symptom-chip" data-modal-symptom="bloating">Bloating</span>
+            <span class="symptom-chip" data-modal-symptom="fatigue">Fatigue</span>
+            <span class="symptom-chip" data-modal-symptom="backache">Backache</span>
+            <span class="symptom-chip" data-modal-symptom="nausea">Nausea</span>
+          </div>
+        </div>
+
+        <!-- Mood Select -->
+        <div class="form-group">
+          <label class="form-label">Primary Mood</label>
+          <div class="mood-picker" id="modal-mood-container" style="justify-content: flex-start; gap: 0.75rem;">
+            <button type="button" class="mood-btn" data-modal-mood="happy">😊</button>
+            <button type="button" class="mood-btn" data-modal-mood="calm">😌</button>
+            <button type="button" class="mood-btn" data-modal-mood="tired">🥱</button>
+            <button type="button" class="mood-btn" data-modal-mood="anxious">🥺</button>
+            <button type="button" class="mood-btn" data-modal-mood="sad">😢</button>
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="form-group">
+          <label class="form-label" for="log-notes">Personal Notes</label>
+          <textarea class="form-input" id="log-notes" rows="3" placeholder="How did you feel today? Any custom notes..." style="resize: none;"></textarea>
+        </div>
+
+        <!-- Save Button -->
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+          <button type="button" class="btn-secondary" style="flex: 1; justify-content: center;" id="cancel-log-btn">Cancel</button>
+          <button type="submit" class="btn-primary" style="flex: 2; justify-content: center;" id="save-log-btn">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- History Viewer Modal -->
+  <div class="dashboard-modal" id="history-modal">
+    <div class="dashboard-modal-card" style="max-width: 640px;">
+      <div class="flex-between" style="border-bottom: 1px solid var(--card-border); padding-bottom: 1rem; margin-bottom: 1.25rem;">
+        <h3 style="font-size: 1.25rem; color: var(--primary); font-weight: 800;">Menstrual Cycle History</h3>
+        <button id="close-history-modal" style="color: var(--text-secondary); padding: 0.25rem;"><i data-lucide="x"></i></button>
+      </div>
+
+      <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">View, modify, or delete your previous cycle logs below.</p>
+
+      <!-- Logs list container -->
+      <div style="display: flex; flex-direction: column; gap: 1rem; max-height: 50vh; overflow-y: auto; padding-right: 0.25rem;" id="history-list-container">
+        <!-- Rendered dynamically in JS -->
+        <div class="premium-empty-state">
+          <div class="empty-state-icon">
+            <i data-lucide="calendar-heart"></i>
+          </div>
+          <h4 class="empty-state-title">No Cycles Logged Yet</h4>
+          <p class="empty-state-desc">Your menstrual history will appear here once you log your first period start date.</p>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; margin-top: 2rem;">
+        <button class="btn-secondary" id="close-history-btn">Close Panel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Shortcut Buttons -->
+  <button id="fab-log-period" class="fab-log-period" onclick="document.getElementById('nav-log-period-btn').click();" title="Log Period">
+    <i data-lucide="plus"></i>
+  </button>
+
+  <button id="theme-toggle" class="theme-toggle-floating" aria-label="Toggle Theme">
+    <i data-lucide="sun" id="theme-toggle-icon"></i>
+  </button>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <div class="mobile-bottom-nav">
+    <div class="mobile-nav-item active" id="mobile-nav-home">
+      <i data-lucide="layout-dashboard"></i>
+      <span>Home</span>
+    </div>
+    <div class="mobile-nav-item" id="mobile-nav-log">
+      <i data-lucide="plus-circle"></i>
+      <span>Log</span>
+    </div>
+    <div class="mobile-nav-item" id="mobile-nav-chat">
+      <i data-lucide="message-square"></i>
+      <span>Chat</span>
+    </div>
+    <div class="mobile-nav-item" id="mobile-nav-profile">
+      <i data-lucide="user"></i>
+      <span>Profile</span>
+    </div>
+  </div>
+
+  <script type="module" src="dashboard.js"></script>
+  
+  <script type="module">
+    // Lucide Icon activation
+    lucide.createIcons();
+
+    // Universal theme toggler (Light Mode Default)
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-toggle-icon');
+    const savedTheme = localStorage.getItem('hercycle-theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateThemeIcon(savedTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('hercycle-theme', newTheme);
+      updateThemeIcon(newTheme);
+    });
+
+    function updateThemeIcon(theme) {
+      if (themeIcon) {
+        themeIcon.setAttribute('data-lucide', theme === 'light' ? 'moon' : 'sun');
+        lucide.createIcons();
+      }
+    }
+  </script>
+
+</body>
+</html>

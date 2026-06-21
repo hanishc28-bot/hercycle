@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - HerCycle</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Profile specific styles (Premium 2026 Redesign) */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 2.5rem;
+      margin-top: 2rem;
+      align-items: start;
+    }
+    
+    .avatar-wrapper {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.02);
+      border: 4px solid var(--primary);
+      margin: 0 auto 1.5rem auto;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(138, 92, 246, 0.15);
+      transition: var(--transition);
+    }
+    
+    .avatar-wrapper:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 30px rgba(138, 92, 246, 0.25);
+    }
+    
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .avatar-upload-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    
+    .avatar-wrapper:hover .avatar-upload-overlay {
+      opacity: 1;
+    }
+
+    .nav-bar {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      margin-bottom: 2.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    }
+
+    @media (max-width: 900px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div id="auth-loading-overlay" class="flex-center" style="position:fixed; top:0; left:0; width:100%; height:100%; background:var(--bg-color); z-index:9999;">
+    <div style="text-align: center;">
+      <div class="spinner" style="margin: 0 auto 1.5rem auto; width: 44px; height: 44px;"></div>
+      <p style="font-family: var(--font-heading); color: var(--text-secondary); font-size: 1rem; font-weight: 600;">Loading Profile...</p>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="nav-bar">
+    <div class="container flex-between">
+      <div class="auth-logo" style="margin: 0; font-size: 1.6rem; cursor: pointer;" onclick="window.location.href='dashboard.html'">
+        <i data-lucide="flower2"></i> HerCycle
+      </div>
+      <div style="display: flex; gap: 1.25rem; align-items: center;">
+        <a href="dashboard.html" class="btn-secondary" style="padding: 0.55rem 1.3rem; font-size: 0.85rem; border-radius: 50px;">
+          <i data-lucide="arrow-left" style="width:16px; height:16px;"></i> Dashboard
+        </a>
+        
+        <!-- Quick mini-avatar header display -->
+        <div style="position: relative; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--primary); display: flex; align-items: center; justify-content: center; overflow: hidden; background: rgba(0,0,0,0.05);">
+          <i data-lucide="user" id="header-profile-placeholder" style="width: 18px; height: 18px; color: var(--text-secondary);"></i>
+          <img id="header-profile-img" style="width: 100%; height: 100%; object-fit: cover; display: none;" src="" alt="Avatar">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container slide-up">
+    <!-- Page Header -->
+    <div style="margin-bottom: 2.5rem;">
+      <h1 style="font-size: 2.25rem; margin-bottom: 0.4rem; font-weight: 800;">Profile Settings</h1>
+      <p style="color: var(--text-secondary); font-size: 1.05rem;">Manage your personal information, calendar metrics, and account credentials.</p>
+    </div>
+
+    <div class="profile-grid">
+      <!-- Left Card: Info & Photo -->
+      <div class="glass-card" style="text-align: center; padding: 2.5rem 2rem;">
+        
+        <!-- Avatar Uploader -->
+        <div class="avatar-wrapper">
+          <img id="avatar-preview" class="avatar-img" src="" alt="Profile Image">
+          <div id="avatar-text-placeholder" style="color: var(--text-secondary);">
+            <i data-lucide="camera" style="width: 32px; height: 32px; margin-bottom: 0.25rem; color: var(--primary);"></i>
+          </div>
+          <label for="avatar-input" class="avatar-upload-overlay">
+            <i data-lucide="upload-cloud" style="color: #fff; width: 26px; height: 26px;"></i>
+          </label>
+        </div>
+        <input type="file" id="avatar-input" accept="image/*" style="display: none;">
+        
+        <!-- Name, Age, Email details -->
+        <h2 id="header-name" style="font-size: 1.5rem; margin-bottom: 0.4rem; font-weight: 800;">...</h2>
+        <p id="display-age" style="color: var(--primary); font-weight: 700; font-size: 1rem; margin-bottom: 0.6rem;">...</p>
+        <p id="display-email" style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 2rem; word-break: break-all;">...</p>
+        
+        <div style="border-top: 1px solid var(--card-border); padding-top: 2rem; display: flex; flex-direction: column; gap: 1rem;">
+          <button id="logout-btn" class="btn-secondary" style="width: 100%; justify-content: center; border-color: rgba(239, 68, 68, 0.2); color: var(--color-red); padding: 0.8rem;">
+            <i data-lucide="log-out" style="width: 16px; height: 16px;"></i> Log Out
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Card: Form Edit Fields -->
+      <div class="glass-card" style="padding: 2.5rem;">
+        <h3 style="font-size: 1.35rem; margin-bottom: 2rem; border-bottom: 1px solid var(--card-border); padding-bottom: 1rem; color: var(--primary); font-weight: 800;">Personal & Cycle Details</h3>
+        
+        <form id="profile-form">
+          <!-- Full Name -->
+          <div class="form-group">
+            <label class="form-label" for="profile-name">Full Name</label>
+            <input class="form-input" type="text" id="profile-name" required>
+          </div>
+
+          <div class="form-row-2col" style="gap: 1.5rem;">
+            <!-- Date of Birth -->
+            <div class="form-group">
+              <label class="form-label" for="profile-dob">Date of Birth</label>
+              <input class="form-input" type="date" id="profile-dob" required>
+            </div>
+            
+            <!-- Cycle Type -->
+            <div class="form-group">
+              <label class="form-label" for="profile-regular">Cycle Status</label>
+              <select class="form-input form-select" id="profile-regular" required>
+                <option value="true">Regular Cycle</option>
+                <option value="false">Irregular Cycle</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Average Cycle Length -->
+          <div class="form-group form-group-half">
+            <label class="form-label" for="profile-cycle">Avg Cycle Length (days)</label>
+            <input class="form-input" type="number" id="profile-cycle" min="15" max="50" required>
+          </div>
+
+          <!-- Submit Controls -->
+          <div style="margin-top: 2.5rem; display: flex; justify-content: flex-end; gap: 1.25rem;">
+            <a href="dashboard.html" class="btn-secondary" style="align-items: center;">Cancel</a>
+            <button type="submit" class="btn-primary" id="save-btn">
+              <i data-lucide="save" style="width: 16px; height: 16px;"></i> Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Theme Toggle Floating Button -->
+  <button id="theme-toggle" class="theme-toggle-floating" aria-label="Toggle Theme">
+    <i data-lucide="sun" id="theme-toggle-icon"></i>
+  </button>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <div class="mobile-bottom-nav">
+    <div class="mobile-nav-item" onclick="window.location.href='dashboard.html#home';">
+      <i data-lucide="layout-dashboard"></i>
+      <span>Home</span>
+    </div>
+    <div class="mobile-nav-item" onclick="window.location.href='dashboard.html#log';">
+      <i data-lucide="plus-circle"></i>
+      <span>Log</span>
+    </div>
+    <div class="mobile-nav-item" onclick="window.location.href='dashboard.html#chat';">
+      <i data-lucide="message-square"></i>
+      <span>Chat</span>
+    </div>
+    <div class="mobile-nav-item active" onclick="window.location.reload();">
+      <i data-lucide="user"></i>
+      <span>Profile</span>
+    </div>
+  </div>
+
+  <script type="module" src="profile.js"></script>
+  
+  <script type="module">
+    // Direct Lucide icons triggering logic
+    lucide.createIcons();
+
+    // Theme toggler configuration (Light Mode Default)
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-toggle-icon');
+    const savedTheme = localStorage.getItem('hercycle-theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateThemeIcon(savedTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('hercycle-theme', newTheme);
+      updateThemeIcon(newTheme);
+    });
+
+    function updateThemeIcon(theme) {
+      if (themeIcon) {
+        themeIcon.setAttribute('data-lucide', theme === 'light' ? 'moon' : 'sun');
+        lucide.createIcons();
+      }
+    }
+  </script>
+
+</body>
+</html>
